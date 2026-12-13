@@ -1,44 +1,48 @@
-"use client";
-
-import Link from "next/link";
-import Image from "next/image";
+import type { Metadata } from "next";
 import PortfolioLayout from "@/components/PortfolioLayout";
+import ProjectGrid, { type Project } from "@/components/ProjectGrid";
+import JsonLd from "@/components/JsonLd";
+import { buildMetadata, projectListJsonLd } from "@/lib/seo";
 
-const projects = [
+const PATH = "/portfolio/construction";
+const TITLE = "ผลงานต่อเติมบ้านและงานก่อสร้าง";
+const DESCRIPTION =
+  "ผลงานรับเหมาก่อสร้างของ DU DEE POWER ทั้งงานรั้วคอนกรีตเสริมเหล็ก กำแพงกันดิน งานต่อเติมบ้านพักอาศัย และงาน Duct Bank สำหรับเดินสายไฟใต้ดิน";
+
+export const metadata: Metadata = buildMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+  keywords: ["ผลงานต่อเติมบ้าน", "รั้วคอนกรีต", "กำแพงกันดิน", "Duct Bank", "ผู้รับเหมาก่อสร้าง"],
+  image: { url: "/construction1.jpg", alt: TITLE },
+});
+
+const projects: Project[] = [
   {
-    title: "โครงการก่อสร้างร้างรั้วคอนกรีต",
-    description: "ก่อสร้างรั้วคอนกรีตเสริมเหล็ก และ กำแพงดิน",
+    title: "โครงการก่อสร้างรั้วคอนกรีต",
+    description: "ก่อสร้างรั้วคอนกรีตเสริมเหล็ก และกำแพงกันดิน",
     image: "/construction1.jpg",
-    category: "โครงการ"
+    category: "โครงการ",
   },
   {
-    title: "โครงการก่อสร้าง Duct Bank", 
-    description: "ก่อสร้าง duct bank สำหรับนำสายไฟ underground",
+    title: "โครงการก่อสร้าง Duct Bank",
+    description: "ก่อสร้าง Duct Bank สำหรับนำสายไฟ Underground",
     image: "/construction2.jpg",
-    category: "โครงการ"
-  }
+    category: "โครงการ",
+  },
 ];
 
 export default function ConstructionPortfolio() {
   return (
-    <PortfolioLayout title="งานก่อสร้าง">
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {projects.map((project, index) => (
-          <div key={index} className="bg-white/80 backdrop-blur-sm p-6 rounded-xl border border-gray-200 shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
-            <div className="relative h-48 mb-4">
-              <Image 
-                src={project.image} 
-                alt={project.title}
-                fill
-                className="object-cover rounded-lg"
-              />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-2">{project.title}</h3>
-            <p className="text-gray-600 text-sm mb-4">{project.description}</p>
-            <div className="text-orange-600 text-xs font-medium">{project.category}</div>
-          </div>
-        ))}
-      </div>
+    <PortfolioLayout
+      title={TITLE}
+      path={PATH}
+      intro="ตัวอย่างงานก่อสร้าง รั้ว กำแพงกันดิน และงานต่อเติมที่ควบคุมงานโดยทีมวิศวกรของ DU DEE POWER"
+      serviceHref="/services/construction"
+      serviceName="ต่อเติมบ้านและทำรั้ว"
+    >
+      <JsonLd data={projectListJsonLd(TITLE, PATH, projects)} />
+      <ProjectGrid projects={projects} />
     </PortfolioLayout>
   );
 }

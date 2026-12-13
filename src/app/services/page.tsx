@@ -1,6 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import Header from "@/components/Header";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "บริการติดตั้งระบบไฟฟ้า ต่อเติมบ้าน และโซล่าเซลล์",
+  description:
+    "รวมบริการของ DU DEE POWER: ติดตั้งระบบไฟฟ้าบ้านและอาคาร เดินสายไฟ ติดตั้งตู้ไฟ ออกแบบเขียนแบบไฟฟ้า AutoCAD รับเหมาต่อเติมบ้าน ทำรั้ว กำแพงกันดิน และติดตั้งโซล่าเซลล์ On-Grid / Hybrid",
+  path: "/services",
+  keywords: ["บริการช่างไฟฟ้า", "รับเหมาต่อเติมบ้าน", "ติดตั้งโซล่าเซลล์"],
+});
 
 export default function Services() {
   return (
@@ -9,6 +20,7 @@ export default function Services() {
       
       {/* Services Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <Breadcrumbs items={[{ name: "บริการ", path: "/services" }]} />
         <div className="text-center mb-16">
           <div className="inline-block p-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 rounded-2xl mb-8">
             <div className="bg-white rounded-2xl px-8 py-4">
@@ -18,7 +30,7 @@ export default function Services() {
             </div>
           </div>
           <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            บริการครบวงจรด้านระบบไฟฟ้าและระบบอัตโนมัติสำหรับอุตสาหกรรม โดยทีมวิศวกรผู้เชี่ยวชาญ
+            บริการครบวงจรด้านระบบไฟฟ้า ต่อเติมบ้านพักอาศัย และโซล่าเซลล์ โดยทีมวิศวกรผู้เชี่ยวชาญ
           </p>
           <div className="mt-6 flex justify-center">
             <div className="h-1 w-32 bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 rounded-full"></div>
@@ -34,8 +46,9 @@ export default function Services() {
                 {/* Main service image */}
                 <Image 
                   src="/service1.jpg" 
-                  alt="ควบคุมงานก่อสร้าง"
+                  alt="รับเหมาต่อเติมบ้าน ทำรั้วคอนกรีต และกำแพงกันดิน"
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
@@ -45,12 +58,12 @@ export default function Services() {
                     บริการหลัก
                   </span>
                 </div>
-                <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors">
-                  รั้วกำแพงดินและงานต่อเติมบ้านพักอาศัย
-                </h3>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors">
+                  รับเหมาต่อเติมบ้าน ทำรั้ว และกำแพงกันดิน
+                </h2>
                 <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                  บริหารจัดการและควบคุมงานก่อสร้าง โดยทีมวิศวกรผู้เชี่ยวชาญ 
-                  ที่มีประสบการณ์สูง พร้อมระบบติดตามและควบคุมคุณภาพอย่างเข้มงวด
+                  ต่อเติมบ้านพักอาศัย ทำรั้วคอนกรีตเสริมเหล็ก และกำแพงกันดิน
+                  ควบคุมงานโดยทีมวิศวกรผู้เชี่ยวชาญ พร้อมระบบติดตามและควบคุมคุณภาพอย่างเข้มงวด
                 </p>
                 <ul className="space-y-3 mb-6">
                   <li className="flex items-start">
@@ -91,8 +104,9 @@ export default function Services() {
                 {/* Main service image */}
                 <Image 
                   src="/service2.jpg" 
-                  alt="ออกแบบระบบไฟฟ้า Autocad"
+                  alt="ออกแบบและเขียนแบบระบบไฟฟ้าด้วย AutoCAD"
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
@@ -102,9 +116,9 @@ export default function Services() {
                     บริการด้านการออกแบบ
                   </span>
                 </div>
-                <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 group-hover:text-purple-600 transition-colors">
-                  ออกแบบระบบไฟฟ้า Autocad
-                </h3>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 group-hover:text-purple-600 transition-colors">
+                  ออกแบบระบบไฟฟ้า AutoCAD
+                </h2>
                 <p className="text-gray-600 text-lg leading-relaxed mb-6">
                   ออกแบบระบบไฟฟ้าด้วยโปรแกรม Autocad โดยวิศวกรผู้เชี่ยวชาญ 
                   ผลิตแบบแปลนที่ตรงตามมาตรฐานและข้อกำหนดทางวิศวกรรม
@@ -148,8 +162,9 @@ export default function Services() {
                 {/* Main service image */}
                 <Image 
                   src="/service3.jpg" 
-                  alt="ติดตั้งระบบไฟฟ้า"
+                  alt="ช่างติดตั้งระบบไฟฟ้าและตู้ควบคุมไฟฟ้า"
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
@@ -159,11 +174,11 @@ export default function Services() {
                     บริการติดตั้ง
                   </span>
                 </div>
-                <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 group-hover:text-yellow-600 transition-colors">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 group-hover:text-yellow-600 transition-colors">
                   ติดตั้งระบบไฟฟ้า
-                </h3>
+                </h2>
                 <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                  ติดตั้งระบบไฟฟ้าโรงงาน อาคาร และอุตสาหกรรมทุกประเภท 
+                  ติดตั้งระบบไฟฟ้าบ้านพักอาศัย อาคาร และโรงงาน เดินสายไฟใหม่ ติดตั้งตู้ไฟ
                   ด้วยทีมช่างผู้ชำนาญและอุปกรณ์มาตรฐาน
                 </p>
                 <ul className="space-y-3 mb-6">
@@ -205,8 +220,9 @@ export default function Services() {
                 {/* Main service image */}
                 <Image 
                   src="/service4.jpg" 
-                  alt="งานระบบ Solar cell"
+                  alt="ติดตั้งแผงโซล่าเซลล์ระบบ On-Grid และ Hybrid"
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
               </div>
@@ -216,9 +232,9 @@ export default function Services() {
                     พลังงานหมุนเวียน
                   </span>
                 </div>
-                <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 group-hover:text-green-600 transition-colors">
-                  งานระบบ Solar cell
-                </h3>
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 group-hover:text-green-600 transition-colors">
+                  ติดตั้งโซล่าเซลล์ (Solar Cell)
+                </h2>
                 <p className="text-gray-600 text-lg leading-relaxed mb-6">
                   ติดตั้งระบบพลังงานแสงอาทิตย์ ระบบ On-Grid/Off-Grid ทุกขนาด 
                   พร้อมรับประกันและบริการหลังการขายครบวงจร
@@ -254,120 +270,6 @@ export default function Services() {
               </div>
             </div>
           </div>
-
-          {/* 5. ระบบ Automation PLC */}
-          <div className="group relative bg-white rounded-2xl shadow-xl overflow-hidden">
-            <div className="grid md:grid-cols-2 gap-0">
-              <div className="relative h-64 md:h-auto order-1">
-                {/* Main service image */}
-                <Image 
-                  src="/service5.jpg" 
-                  alt="ระบบ Automation PLC"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="p-8 md:p-12 order-2 flex flex-col justify-center">
-                <div className="mb-4">
-                  <span className="inline-block px-4 py-2 bg-indigo-100 text-indigo-800 text-sm font-semibold rounded-full">
-                    ระบบอัตโนมัติ
-                  </span>
-                </div>
-                <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 group-hover:text-indigo-600 transition-colors">
-                  ระบบ Automation PLC
-                </h3>
-                <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                  ออกแบบและติดตั้งระบบควบคุม PLC SCADA สำหรับอุตสาหกรรม 
-                  เพิ่มประสิทธิภาพการผลิตและลดต้นทุนการดำเนินงาน
-                </p>
-                <ul className="space-y-3 mb-6">
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-indigo-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">เขียนโปรแกรม PLC ทุกรุ่น</span>
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-indigo-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">ออกแบบระบบ SCADA/HMI</span>
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-indigo-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">ติดตั้งระบบควบคุมอัตโนมัติ</span>
-                  </li>
-                </ul>
-                <div className="flex items-center text-indigo-600 font-semibold hover:text-indigo-700 transition-colors cursor-pointer">
-                  <Link href="/services/plcAutomation" className="flex items-center">
-                    <span>ดูรายละเอียดเพิ่มเติม</span>
-                    <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* 6. ระบบ Dashboard */}
-          <div className="group relative bg-white rounded-2xl shadow-xl overflow-hidden">
-            <div className="grid md:grid-cols-2 gap-0">
-              <div className="relative h-64 md:h-auto order-1">
-                {/* Main service image */}
-                <Image 
-                  src="/service6.jpg" 
-                  alt="ระบบ Dashboard"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div className="p-8 md:p-12 order-2 flex flex-col justify-center">
-                <div className="mb-4">
-                  <span className="inline-block px-4 py-2 bg-cyan-100 text-cyan-800 text-sm font-semibold rounded-full">
-                    ระบบสารสนเทศ
-                  </span>
-                </div>
-                <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 group-hover:text-cyan-600 transition-colors">
-                  ระบบ Dashboard
-                </h3>
-                <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                  พัฒนาระบบ Monitoring Dashboard สำหรับติดตามและวิเคราะห์ข้อมูล 
-                  ช่วยให้การตัดสินใจเป็นไปอย่างมีประสิทธิภาพ
-                </p>
-                <ul className="space-y-3 mb-6">
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-cyan-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">พัฒนาหน้าจอ Monitoring แบบ Real-time</span>
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-cyan-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">ระบบแจ้งเตือนและรายงานอัตโนมัติ</span>
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-cyan-500 mt-1 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-700">วิเคราะห์ข้อมูลและสร้างกราฟ</span>
-                  </li>
-                </ul>
-                <div className="flex items-center text-cyan-600 font-semibold hover:text-cyan-700 transition-colors cursor-pointer">
-                  <Link href="/services/monitoring" className="flex items-center">
-                    <span>ดูรายละเอียดเพิ่มเติม</span>
-                    <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* CTA Section */}
@@ -376,10 +278,10 @@ export default function Services() {
             <div className="absolute inset-0 bg-gradient-to-r from-blue-50 via-purple-50 to-teal-50 rounded-2xl"></div>
             <div className="relative z-10">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                ต้องการปรึกษาเรื่องระบบไฟฟ้าหรืออัตโนมัติ?
+                ต้องการปรึกษาเรื่องระบบไฟฟ้า ต่อเติมบ้าน หรือโซล่าเซลล์?
               </h2>
               <p className="text-gray-600 text-lg mb-8 max-w-2xl mx-auto">
-                ทีมวิศวกรของเราพร้อมให้คำปรึกษาและออกแบบโซลูชันที่เหมาะสมกับธุรกิจของคุณ
+                ทีมวิศวกรของเราพร้อมให้คำปรึกษาและออกแบบงานที่เหมาะสมกับบ้านและธุรกิจของคุณ
               </p>
               <Link 
                 href="/contact" 

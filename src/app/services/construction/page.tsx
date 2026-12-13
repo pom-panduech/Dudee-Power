@@ -1,6 +1,30 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import Header from "@/components/Header";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import ServiceCta from "@/components/ServiceCta";
+import { buildMetadata, serviceJsonLd } from "@/lib/seo";
+
+const PATH = "/services/construction";
+
+export const metadata: Metadata = buildMetadata({
+  title: "รับเหมาต่อเติมบ้าน ทำรั้วคอนกรีต และกำแพงกันดิน",
+  description: "รับเหมาต่อเติมบ้านพักอาศัย ก่อสร้างรั้วคอนกรีตเสริมเหล็ก และกำแพงกันดิน ควบคุมงานโดยทีมวิศวกร งานแข็งแรง ตรงแบบ ตรงเวลา ตรงงบประมาณ กรุงเทพฯ นนทบุรี ปทุมธานี และสมุทรปราการ",
+  path: PATH,
+  keywords: ["รับเหมาต่อเติมบ้าน","ต่อเติมบ้าน","ทำรั้วบ้าน","รั้วคอนกรีต","กำแพงกันดิน","ผู้รับเหมาก่อสร้าง"],
+  image: { url: "/construction1.jpg", alt: "งานก่อสร้างรั้วคอนกรีตและกำแพงกันดินโดย DU DEE POWER" },
+});
+
+const serviceLd = serviceJsonLd({
+  name: "รับเหมาต่อเติมบ้าน ทำรั้ว และกำแพงกันดิน",
+  description: "รับเหมาต่อเติมบ้านพักอาศัย ก่อสร้างรั้วคอนกรีตเสริมเหล็ก และกำแพงกันดิน ควบคุมงานโดยทีมวิศวกร งานแข็งแรง ตรงแบบ ตรงเวลา ตรงงบประมาณ กรุงเทพฯ นนทบุรี ปทุมธานี และสมุทรปราการ",
+  path: PATH,
+  serviceType: "Home extension and renovation",
+  image: "/construction1.jpg",
+  offers: ["ต่อเติมบ้านพักอาศัย","ก่อสร้างรั้วคอนกรีตเสริมเหล็ก","ก่อสร้างกำแพงกันดิน","ควบคุมงานก่อสร้าง"],
+});
 
 export default function ConstructionServices() {
   return (
@@ -9,11 +33,13 @@ export default function ConstructionServices() {
 
       {/* Service Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <JsonLd data={serviceLd} />
+        <Breadcrumbs items={[{ name: "บริการ", path: "/services" }, { name: "ต่อเติมบ้านและทำรั้ว", path: PATH }]} />
         <div className="text-center mb-16">
           <div className="inline-block p-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 rounded-2xl mb-8">
             <div className="bg-white rounded-2xl px-8 py-4">
               <h1 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600">
-                บริการงานก่อสร้าง
+                รับเหมาต่อเติมบ้าน ทำรั้ว และกำแพงกันดิน
               </h1>
             </div>
           </div>
@@ -27,7 +53,7 @@ export default function ConstructionServices() {
           <div className="relative rounded-xl overflow-hidden shadow-lg group">
             <Image
               src="/construction1.jpg"
-              alt="งานก่อสร้างตัวอย่าง"
+              alt="งานก่อสร้างรั้วคอนกรีตและกำแพงกันดิน"
               width={600}
               height={450}
               className="w-full h-96 object-cover group-hover:scale-105 transition-transform duration-300"
@@ -45,9 +71,9 @@ export default function ConstructionServices() {
 
             {/* Service Details */}
             <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 rounded-2xl shadow-2xl p-8 border border-blue-700">
-              <h3 className="text-2xl font-bold text-white mb-6 tracking-wide">
+              <h2 className="text-2xl font-bold text-white mb-6 tracking-wide">
                 บริการของเรา
-              </h3>
+              </h2>
 
               <ul className="space-y-4 text-blue-100">
                 <li className="flex items-start hover:translate-x-1 transition-all duration-200">
@@ -89,13 +115,13 @@ export default function ConstructionServices() {
 
         {/* Service Examples */}
         <div className="mb-16">
-          <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">การดำเนินงาน</h3>
+          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">การดำเนินงาน</h2>
           <div className="grid md:grid-cols-2 gap-8">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white group">
               <div className="absolute inset-0 bg-gradient-to-br from-blue-100/20 via-transparent to-purple-100/20 pointer-events-none"></div>
               <Image
                 src="/construction4.jpg"
-                alt="งานก่อสร้างตัวอย่าง 1"
+                alt="ผลงานก่อสร้างและต่อเติมโดย DU DEE POWER"
                 width={600}
                 height={400}
                 className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300 relative z-10"
@@ -105,7 +131,7 @@ export default function ConstructionServices() {
               <div className="absolute inset-0 bg-gradient-to-br from-blue-100/20 via-transparent to-purple-100/20 pointer-events-none"></div>
               <Image
                 src="/construction2.jpg"
-                alt="งานก่อสร้างตัวอย่าง 2"
+                alt="ผลงานก่อสร้าง Duct Bank สำหรับเดินสายไฟใต้ดิน"
                 width={600}
                 height={400}
                 className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300 relative z-10"
@@ -115,7 +141,7 @@ export default function ConstructionServices() {
               <div className="absolute inset-0 bg-gradient-to-br from-blue-100/20 via-transparent to-purple-100/20 pointer-events-none"></div>
               <Image
                 src="/construction3.jpg"
-                alt="งานก่อสร้างตัวอย่าง 3"
+                alt="ผลงานก่อสร้างโดยทีมวิศวกร DU DEE POWER"
                 width={600}
                 height={400}
                 className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300 relative z-10"
@@ -125,7 +151,7 @@ export default function ConstructionServices() {
               <div className="absolute inset-0 bg-gradient-to-br from-blue-100/20 via-transparent to-purple-100/20 pointer-events-none"></div>
               <Image
                 src="/construction5.jpg"
-                alt="งานก่อสร้างตัวอย่าง 5"
+                alt="ผลงานก่อสร้างของ DU DEE POWER"
                 width={600}
                 height={400}
                 className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300 relative z-10"
@@ -133,6 +159,8 @@ export default function ConstructionServices() {
             </div>
           </div>
         </div>
+
+        <ServiceCta current={PATH} />
 
         {/* Back to Services */}
         <div className="text-center mb-16">

@@ -29,7 +29,7 @@ export default function Header({ scrollEffect = false }: HeaderProps) {
   };
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 transition-all duration-300 z-50 ${
+    <nav aria-label="เมนูหลัก" className={`fixed top-0 left-0 right-0 transition-all duration-300 z-50 ${
       scrollEffect && scrolled 
         ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200" 
         : scrollEffect && !scrolled
@@ -42,12 +42,12 @@ export default function Header({ scrollEffect = false }: HeaderProps) {
             <Link href="/" className="flex items-center space-x-4 group">
               <Image 
                 src="/logo.jpg" 
-                alt="DU DEE POWER Logo" 
+                alt="โลโก้ DU DEE POWER"
                 width={60} 
                 height={60}
                 className="rounded-lg shadow-md group-hover:scale-105 transition-transform duration-300"
               />
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-teal-600 to-green-600 bg-clip-text text-transparent">DU DEE POWER</h1>
+              <span className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-teal-600 to-green-600 bg-clip-text text-transparent">DU DEE POWER</span>
             </Link>
           </div>
           
@@ -65,7 +65,8 @@ export default function Header({ scrollEffect = false }: HeaderProps) {
             <button
               onClick={toggleMobileMenu}
               className="text-gray-900 hover:text-blue-600 transition-colors p-2"
-              aria-label="Toggle mobile menu"
+              aria-label="เปิด/ปิดเมนู"
+              aria-expanded={mobileMenuOpen}
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {mobileMenuOpen ? (

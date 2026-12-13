@@ -1,58 +1,27 @@
-"use client";
-
-import { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import type { Metadata } from "next";
 import Header from "@/components/Header";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import { buildMetadata, contactPageJsonLd } from "@/lib/seo";
+import { googleMapsUrl, siteConfig } from "@/lib/site";
+
+export const metadata: Metadata = buildMetadata({
+  title: "ติดต่อเรา - โทร 087-361-0569",
+  description:
+    "ติดต่อ DU DEE POWER ช่างไฟฟ้า รับเหมาต่อเติมบ้าน และติดตั้งโซล่าเซลล์ โทร 087-361-0569 อีเมล dudeepower@outlook.com ที่ตั้ง เขตหนองจอก กรุงเทพฯ บริการฉุกเฉินด้านไฟฟ้า 24 ชั่วโมง",
+  path: "/contact",
+  keywords: ["ติดต่อช่างไฟฟ้า", "ช่างไฟฟ้าฉุกเฉิน 24 ชั่วโมง", "ช่างไฟฟ้า หนองจอก"],
+});
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    company: "",
-    service: "",
-    message: ""
-  });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    const subject = "ติดต่อจาก DU DEE POWER Website";
-    const body = `ชื่อ-นามสกุล: ${formData.name}
-อีเมล: ${formData.email}
-เบอร์โทรศัพท์: ${formData.phone}
-ชื่อบริษัท: ${formData.company || 'ไม่ระบุ'}
-บริการที่สนใจ: ${formData.service}
-ข้อความ: ${formData.message}`;
-
-    const mailtoUrl = `mailto:panudech.ee52@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailtoUrl;
-
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      company: "",
-      service: "",
-      message: ""
-    });
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 pt-16">
       <Header />
 
       {/* Contact Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <JsonLd data={contactPageJsonLd()} />
+        <Breadcrumbs items={[{ name: "ติดต่อเรา", path: "/contact" }]} />
         <div className="text-center mb-16">
           <div className="inline-block p-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 rounded-2xl mb-8">
             <div className="bg-white rounded-2xl px-8 py-4">
@@ -62,7 +31,7 @@ export default function Contact() {
             </div>
           </div>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            พร้อมให้บริการและคำปรึกษาด้านระบบไฟฟ้าและอัตโนมัติ ติดต่อเราวันนี้
+            พร้อมให้บริการและคำปรึกษาด้านระบบไฟฟ้า ต่อเติมบ้าน และโซล่าเซลล์ ติดต่อเราวันนี้
           </p>
         </div>
 
@@ -81,10 +50,12 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="text-white font-semibold mb-1">ที่อยู่</h3>
-                    <p className="text-blue-100">
-                      36/1 ถนน สังฆสันติสุข หมู่ที่ 5 แขวงกระทุ่มราย <br />
-                      เขตหนองจอก จังหวัดกรุงเทพมหานคร 10530
-                    </p>
+                    <address className="not-italic text-blue-100">
+                      <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                        36/1 ถนน สังฆสันติสุข หมู่ที่ 5 แขวงกระทุ่มราย <br />
+                        เขตหนองจอก จังหวัดกรุงเทพมหานคร 10530
+                      </a>
+                    </address>
                   </div>
                 </div>
                 <div className="flex items-start">
@@ -95,7 +66,9 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="text-white font-semibold mb-1">โทรศัพท์</h3>
-                    <p className="text-blue-100">+66-87-361-0569</p>
+                    <a href={`tel:${siteConfig.phone}`} className="text-blue-100 hover:text-white transition-colors">
+                      {siteConfig.phoneDisplay}
+                    </a>
                   </div>
                 </div>
                 <div className="flex items-start">
@@ -107,7 +80,9 @@ export default function Contact() {
                   </div>
                   <div>
                     <h3 className="text-white font-semibold mb-1">อีเมล</h3>
-                    <p className="text-blue-100">dudeepower@outlook.com</p>
+                    <a href={`mailto:${siteConfig.email}`} className="text-blue-100 hover:text-white transition-colors">
+                      {siteConfig.email}
+                    </a>
                   </div>
                 </div>
                 <div className="flex items-start">
@@ -141,16 +116,16 @@ export default function Contact() {
                   <h3 className="text-xl font-bold text-white">ฉุกเฉิน 24 ชั่วโมง</h3>
                 </div>
                 <p className="text-red-100 font-semibold mb-2">
-                  สำหรับกรณีฉุกเฉินด้านระบบไฟฟ้าและอัตโนมัติ
+                  สำหรับกรณีฉุกเฉินด้านระบบไฟฟ้า
                 </p>
-                <a href="tel:+66873610569" className="text-white font-bold text-lg hover:text-red-200 transition-colors">0873610569</a>
+                <a href={`tel:${siteConfig.phone}`} className="text-white font-bold text-lg hover:text-red-200 transition-colors">{siteConfig.phoneDisplay}</a>
               </div>
 
               {/* Social Media */}
               <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 rounded-2xl shadow-2xl p-6 border border-blue-700">
                 <h3 className="text-xl font-bold text-white mb-4">ติดตามเรา</h3>
                 <div className="flex space-x-4">
-                  <a href="https://www.facebook.com/profile.php?id=61584888801917" target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 shadow-lg">
+                  <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook DU DEE POWER" className="bg-blue-600 hover:bg-blue-700 text-white w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 shadow-lg">
                     <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                     </svg>

@@ -1,6 +1,30 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import Header from "@/components/Header";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import ServiceCta from "@/components/ServiceCta";
+import { buildMetadata, serviceJsonLd } from "@/lib/seo";
+
+const PATH = "/services/electrical";
+
+export const metadata: Metadata = buildMetadata({
+  title: "รับติดตั้งระบบไฟฟ้า เดินสายไฟ ติดตั้งตู้ไฟ บ้าน อาคาร โรงงาน",
+  description: "รับติดตั้งระบบไฟฟ้าบ้านพักอาศัย อาคารพาณิชย์ และโรงงาน เดินสายไฟใหม่ เปลี่ยนสายไฟ ติดตั้งตู้ควบคุมไฟฟ้า เบรกเกอร์ และระบบแสงสว่าง โดยทีมวิศวกรไฟฟ้า งานมาตรฐาน ปลอดภัย กรุงเทพฯ นนทบุรี ปทุมธานี และสมุทรปราการ",
+  path: PATH,
+  keywords: ["ช่างไฟฟ้า","ติดตั้งระบบไฟฟ้า","เดินสายไฟใหม่","เปลี่ยนสายไฟบ้าน","ติดตั้งตู้ไฟ","ติดตั้งเบรกเกอร์","ระบบแสงสว่าง"],
+  image: { url: "/electrical1.jpg", alt: "ทีมช่าง DU DEE POWER ติดตั้งระบบไฟฟ้า" },
+});
+
+const serviceLd = serviceJsonLd({
+  name: "ติดตั้งระบบไฟฟ้า",
+  description: "รับติดตั้งระบบไฟฟ้าบ้านพักอาศัย อาคารพาณิชย์ และโรงงาน เดินสายไฟใหม่ เปลี่ยนสายไฟ ติดตั้งตู้ควบคุมไฟฟ้า เบรกเกอร์ และระบบแสงสว่าง โดยทีมวิศวกรไฟฟ้า งานมาตรฐาน ปลอดภัย กรุงเทพฯ นนทบุรี ปทุมธานี และสมุทรปราการ",
+  path: PATH,
+  serviceType: "Electrical installation",
+  image: "/electrical1.jpg",
+  offers: ["ติดตั้งตู้ควบคุมไฟฟ้า","เดินสายไฟภายในอาคารและโรงงาน","ติดตั้งระบบแสงสว่าง"],
+});
 
 export default function ElectricalServices() {
   return (
@@ -9,11 +33,13 @@ export default function ElectricalServices() {
 
       {/* Service Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <JsonLd data={serviceLd} />
+        <Breadcrumbs items={[{ name: "บริการ", path: "/services" }, { name: "ติดตั้งระบบไฟฟ้า", path: PATH }]} />
         <div className="text-center mb-16">
           <div className="inline-block p-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 rounded-2xl mb-8">
             <div className="bg-white rounded-2xl px-8 py-4">
               <h1 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600">
-                ติดตั้งระบบไฟฟ้า
+                รับติดตั้งระบบไฟฟ้า
               </h1>
             </div>
           </div>
@@ -25,7 +51,7 @@ export default function ElectricalServices() {
           <div className="relative rounded-xl overflow-hidden shadow-lg group">
             <Image
               src="/electrical1.jpg"
-              alt="งานติดตั้งไฟฟ้าตัวอย่าง"
+              alt="ช่างไฟฟ้า DU DEE POWER ติดตั้งตู้ควบคุมไฟฟ้า"
               width={600}
               height={500}
               className="w-full h-[500px] object-cover group-hover:scale-105 transition-transform duration-300"
@@ -41,9 +67,9 @@ export default function ElectricalServices() {
 
             {/* Service Details */}
             <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 rounded-2xl shadow-2xl p-8 border border-blue-700">
-              <h3 className="text-2xl font-bold text-white mb-6 tracking-wide">
+              <h2 className="text-2xl font-bold text-white mb-6 tracking-wide">
                 บริการของเรา
-              </h3>
+              </h2>
 
               <ul className="space-y-4 text-blue-100">
                 <li className="flex items-start hover:translate-x-1 transition-all duration-200">
@@ -85,12 +111,12 @@ export default function ElectricalServices() {
 
         {/* Service Examples */}
         <div className="mb-16">
-          <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">การดำเนินงาน</h3>
+          <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">การดำเนินงาน</h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="relative rounded-xl overflow-hidden shadow-lg group">
               <Image
                 src="/electrical1.jpg"
-                alt="งานติดตั้งไฟฟ้าตัวอย่าง 1"
+                alt="ผลงานติดตั้งระบบจ่ายไฟและระบบควบคุมไฟฟ้า"
                 width={400}
                 height={300}
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
@@ -99,7 +125,7 @@ export default function ElectricalServices() {
             <div className="relative rounded-xl overflow-hidden shadow-lg group">
               <Image
                 src="/electrical2.jpg"
-                alt="งานติดตั้งไฟฟ้าตัวอย่าง 2"
+                alt="ผลงานติดตั้งระบบส่งกำลังไฟฟ้า"
                 width={400}
                 height={300}
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
@@ -108,7 +134,7 @@ export default function ElectricalServices() {
             <div className="relative rounded-xl overflow-hidden shadow-lg group">
               <Image
                 src="/electrical7.jpg"
-                alt="งานติดตั้งไฟฟ้าตัวอย่าง 3"
+                alt="ผลงานติดตั้งระบบสายส่งไฟฟ้าแรงสูง 22 kV"
                 width={400}
                 height={300}
                 className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
@@ -116,6 +142,8 @@ export default function ElectricalServices() {
             </div>
           </div>
         </div>
+
+        <ServiceCta current={PATH} />
 
         {/* Back to Services */}
         <div className="text-center mb-16">
