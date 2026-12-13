@@ -1,88 +1,115 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { FacebookIcon } from "@/components/ui";
 import { fullAddress, googleMapsUrl, portfolioCategories, services, siteConfig } from "@/lib/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-blue-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-        {/* Brand + NAP (Name / Address / Phone) */}
-        <div className="lg:col-span-2">
-          <Link href="/" className="flex items-center gap-3 mb-4">
-            <Image src={siteConfig.logo} alt={`โลโก้ ${siteConfig.name}`} width={48} height={48} className="rounded-lg" />
-            <span className="text-2xl font-bold text-white">{siteConfig.name}</span>
+    <footer className="bg-steel-950 pb-20 text-slate-400 md:pb-0">
+      {/* แถบติดต่อด่วน */}
+      <div className="border-b border-white/10">
+        <div className="container-page grid divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          <a href={`tel:${siteConfig.phone}`} className="group flex items-center gap-4 py-6 md:pr-6">
+            <span className="grid h-12 w-12 shrink-0 place-items-center bg-brand-600 text-white">
+              <Phone className="h-5 w-5" aria-hidden />
+            </span>
+            <span>
+              <span className="block text-sm">โทรปรึกษา / ฉุกเฉิน 24 ชม.</span>
+              <span className="block font-display text-xl font-semibold text-white group-hover:text-brand-300">{siteConfig.phoneDisplay}</span>
+            </span>
+          </a>
+          <a href={`mailto:${siteConfig.email}`} className="group flex items-center gap-4 py-6 md:px-6">
+            <span className="grid h-12 w-12 shrink-0 place-items-center border border-white/15 text-white">
+              <Mail className="h-5 w-5" aria-hidden />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm">อีเมล</span>
+              <span className="block truncate font-display text-lg font-semibold text-white group-hover:text-brand-300">{siteConfig.email}</span>
+            </span>
+          </a>
+          <Link href="/contact" className="group flex items-center justify-between gap-4 py-6 md:pl-6">
+            <span>
+              <span className="block text-sm">ต้องการใบเสนอราคา?</span>
+              <span className="block font-display text-lg font-semibold text-white group-hover:text-brand-300">ติดต่อทีมงาน</span>
+            </span>
+            <ArrowRight className="h-5 w-5 text-white transition-transform group-hover:translate-x-1" aria-hidden />
           </Link>
-          <p className="mb-4 leading-relaxed">
-            {siteConfig.legalName} — {siteConfig.tagline} สำหรับบ้านพักอาศัย อาคาร และโรงงาน
-            ในกรุงเทพฯ นนทบุรี ปทุมธานี และสมุทรปราการ
+        </div>
+      </div>
+
+      <div className="container-page grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-12 lg:py-16">
+        {/* Brand */}
+        <div className="lg:col-span-4">
+          <Link href="/" className="flex items-center gap-3">
+            <Image src={siteConfig.logo} alt={`โลโก้ ${siteConfig.name}`} width={48} height={48} className="h-12 w-12 bg-white object-contain p-0.5" />
+            <span className="leading-tight">
+              <span className="block font-display text-xl font-bold text-white">{siteConfig.name}</span>
+              <span className="block text-xs text-slate-500">{siteConfig.legalName}</span>
+            </span>
+          </Link>
+          <p className="mt-6 max-w-sm leading-relaxed">
+            {siteConfig.tagline} สำหรับบ้านพักอาศัย อาคาร และโรงงาน ในกรุงเทพฯ นนทบุรี ปทุมธานี และสมุทรปราการ
+            ดูแลโดยทีมวิศวกรไฟฟ้า
           </p>
-          <address className="not-italic space-y-1">
-            <p>
-              <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                {fullAddress}
-              </a>
-            </p>
-            <p>
-              โทร:{" "}
-              <a href={`tel:${siteConfig.phone}`} className="font-semibold text-white hover:underline">
-                {siteConfig.phoneDisplay}
-              </a>
-            </p>
-            <p>
-              อีเมล:{" "}
-              <a href={`mailto:${siteConfig.email}`} className="font-semibold text-white hover:underline">
-                {siteConfig.email}
-              </a>
-            </p>
-          </address>
+          <a
+            href={siteConfig.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 border border-white/15 px-4 py-2 text-sm text-white transition-colors hover:border-white/40"
+          >
+            <FacebookIcon className="h-4 w-4" /> ติดตามเราบน Facebook
+          </a>
         </div>
 
         {/* Services */}
-        <nav aria-label="บริการ">
-          <h2 className="text-white font-bold text-lg mb-4">บริการของเรา</h2>
-          <ul className="space-y-2">
+        <nav aria-label="บริการ" className="lg:col-span-2">
+          <h2 className="border-b border-white/10 pb-3 font-display text-base font-semibold text-white">บริการ</h2>
+          <ul className="mt-5 space-y-3">
             {services.map((s) => (
               <li key={s.href}>
-                <Link href={s.href} className="hover:text-white transition-colors">
-                  {s.name}
-                </Link>
+                <Link href={s.href} className="transition-colors hover:text-white">{s.name}</Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* Portfolio + company */}
-        <nav aria-label="ผลงานและข้อมูลบริษัท">
-          <h2 className="text-white font-bold text-lg mb-4">ผลงานของเรา</h2>
-          <ul className="space-y-2 mb-6">
+        {/* Company */}
+        <nav aria-label="บริษัท" className="lg:col-span-2">
+          <h2 className="border-b border-white/10 pb-3 font-display text-base font-semibold text-white">ผลงานและบริษัท</h2>
+          <ul className="mt-5 space-y-3">
             {portfolioCategories.map((p) => (
               <li key={p.href}>
-                <Link href={p.href} className="hover:text-white transition-colors">
-                  {p.name}
-                </Link>
+                <Link href={p.href} className="transition-colors hover:text-white">{p.name}</Link>
               </li>
             ))}
-          </ul>
-          <ul className="space-y-2">
-            <li>
-              <Link href="/about" className="hover:text-white transition-colors">เกี่ยวกับเรา</Link>
-            </li>
-            <li>
-              <Link href="/contact" className="hover:text-white transition-colors">ติดต่อเรา</Link>
-            </li>
-            <li>
-              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                Facebook
-              </a>
-            </li>
+            <li><Link href="/about" className="transition-colors hover:text-white">เกี่ยวกับเรา</Link></li>
+            <li><Link href="/contact" className="transition-colors hover:text-white">ติดต่อเรา</Link></li>
           </ul>
         </nav>
+
+        {/* Contact (NAP) */}
+        <div className="md:col-span-2 lg:col-span-4">
+          <h2 className="border-b border-white/10 pb-3 font-display text-base font-semibold text-white">สำนักงาน</h2>
+          <address className="mt-5 space-y-4 not-italic">
+            <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 transition-colors hover:text-white">
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-400" aria-hidden />
+              {fullAddress}
+            </a>
+            <p className="flex items-start gap-3">
+              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand-400" aria-hidden />
+              <span>จันทร์–ศุกร์ 08:30–17:30 · เสาร์ 09:00–12:00</span>
+            </p>
+          </address>
+        </div>
       </div>
-      <div className="border-t border-blue-600/50">
-        <p className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-sm text-blue-200">
-          © {year} {siteConfig.legalName} ({siteConfig.name}) สงวนลิขสิทธิ์
-        </p>
+
+      <div className="border-t border-white/10">
+        <div className="container-page flex flex-col gap-2 py-6 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
+          <p>© {year} {siteConfig.legalName} สงวนลิขสิทธิ์</p>
+          <p>ให้บริการ: กรุงเทพฯ · นนทบุรี · ปทุมธานี · สมุทรปราการ</p>
+        </div>
       </div>
     </footer>
   );

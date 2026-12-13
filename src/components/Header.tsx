@@ -1,127 +1,122 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { ArrowRight, Menu, Phone, X } from "lucide-react";
+import { siteConfig } from "@/lib/site";
 
-interface HeaderProps {
-  scrollEffect?: boolean;
-}
+const nav = [
+  { href: "/", label: "หน้าแรก" },
+  { href: "/services", label: "บริการ" },
+  { href: "/portfolio", label: "ผลงาน" },
+  { href: "/about", label: "เกี่ยวกับเรา" },
+  { href: "/contact", label: "ติดต่อเรา" },
+];
 
-export default function Header({ scrollEffect = false }: HeaderProps) {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const subscribe = (cb: () => void) => {
+  window.addEventListener("scroll", cb, { passive: true });
+  return () => window.removeEventListener("scroll", cb);
+};
 
-  useEffect(() => {
-    if (!scrollEffect) return;
-
-    const handleScroll = () => {
-      const isScrolled = window.scrollY > 20;
-      setScrolled(isScrolled);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [scrollEffect]);
-
-  const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
+export default function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const scrolled = useSyncExternalStore(subscribe, () => window.scrollY > 8, () => false);
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <nav aria-label="เมนูหลัก" className={`fixed top-0 left-0 right-0 transition-all duration-300 z-50 ${
-      scrollEffect && scrolled 
-        ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200" 
-        : scrollEffect && !scrolled
-        ? "bg-transparent"
-        : "bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200"
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center space-x-4">
-            <Link href="/" className="flex items-center space-x-4 group">
-              <Image 
-                src="/logo.jpg" 
-                alt="โลโก้ DU DEE POWER"
-                width={60} 
-                height={60}
-                className="rounded-lg shadow-md group-hover:scale-105 transition-transform duration-300"
-              />
-              <span className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-teal-600 to-green-600 bg-clip-text text-transparent">DU DEE POWER</span>
-            </Link>
-          </div>
-          
-          {/* Desktop Menu */}
-          <div className="hidden md:flex space-x-8">
-            <Link href="/" className="text-gray-900 hover:text-blue-600 transition-colors font-bold">หน้าแรก</Link>
-            <Link href="/services" className="text-gray-900 hover:text-blue-600 transition-colors font-bold">บริการ</Link>
-            <Link href="/portfolio" className="text-gray-900 hover:text-blue-600 transition-colors font-bold">ผลงานของเรา</Link>
-            <Link href="/about" className="text-gray-900 hover:text-blue-600 transition-colors font-bold">เกี่ยวกับเรา</Link>
-            <Link href="/contact" className="text-gray-900 hover:text-blue-600 transition-colors font-bold">ติดต่อ</Link>
-          </div>
+    <header
+      className={`sticky top-0 z-50 border-b border-slate-200 bg-white transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_6px_20px_-12px_rgba(15,23,42,0.25)]" : ""
+      }`}
+    >
+      <nav aria-label="เมนูหลัก" className="container-page flex h-18 items-center justify-between gap-6">
+        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+          <Image
+            src={siteConfig.logo}
+            alt="โลโก้ DU DEE POWER"
+            width={44}
+            height={44}
+            className="h-11 w-11 border border-slate-200 bg-white object-contain p-0.5"
+          />
+          <span className="border-l border-slate-200 pl-3 leading-tight">
+            <span className="block font-display text-lg font-bold text-brand-900">DU DEE POWER</span>
+            <span className="block text-[11px] font-medium tracking-[0.14em] text-slate-500">ELECTRICAL · HOME · SOLAR</span>
+          </span>
+        </Link>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
-            <button
-              onClick={toggleMobileMenu}
-              className="text-gray-900 hover:text-blue-600 transition-colors p-2"
-              aria-label="เปิด/ปิดเมนู"
-              aria-expanded={mobileMenuOpen}
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {mobileMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
-          </div>
+        {/* Desktop */}
+        <div className="hidden h-full items-stretch lg:flex">
+          {nav.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative flex items-center px-4 text-[15px] font-medium transition-colors after:absolute after:inset-x-4 after:bottom-0 after:h-[3px] after:transition-colors ${
+                  active ? "text-brand-700 after:bg-brand-600" : "text-slate-700 after:bg-transparent hover:text-brand-700 hover:after:bg-brand-200"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden bg-white/95 backdrop-blur-md border-t border-gray-200">
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              <Link 
-                href="/" 
-                className="block px-3 py-2 text-gray-900 hover:text-blue-600 hover:bg-gray-50 rounded-md font-bold transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
+        <div className="flex items-center gap-4">
+          <a href={`tel:${siteConfig.phone}`} className="hidden items-center gap-3 xl:flex">
+            <span className="grid h-10 w-10 place-items-center bg-brand-50 text-brand-600">
+              <Phone className="h-4 w-4" aria-hidden />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-xs text-slate-500">โทรปรึกษาฟรี</span>
+              <span className="block font-display font-semibold text-slate-900">{siteConfig.phoneDisplay}</span>
+            </span>
+          </a>
+          <Link href="/contact" className="btn-primary hidden px-5 py-2.5 text-[15px] md:inline-flex">
+            ขอใบเสนอราคา <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="border border-slate-200 p-2.5 text-slate-900 transition-colors hover:bg-slate-50 lg:hidden"
+            aria-label={open ? "ปิดเมนู" : "เปิดเมนู"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile menu */}
+      {open && (
+        <div id="mobile-menu" className="border-t border-slate-200 bg-white lg:hidden">
+          <div className="container-page py-3">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className={`flex items-center justify-between border-b border-slate-100 px-1 py-3.5 text-base font-medium ${
+                  isActive(item.href) ? "text-brand-700" : "text-slate-800"
+                }`}
               >
-                หน้าแรก
+                {item.label}
+                <ArrowRight className="h-4 w-4 opacity-40" aria-hidden />
               </Link>
-              <Link 
-                href="/services" 
-                className="block px-3 py-2 text-gray-900 hover:text-blue-600 hover:bg-gray-50 rounded-md font-bold transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                บริการ
-              </Link>
-              <Link 
-                href="/portfolio" 
-                className="block px-3 py-2 text-gray-900 hover:text-blue-600 hover:bg-gray-50 rounded-md font-bold transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                ผลงานของเรา
-              </Link>
-              <Link 
-                href="/about" 
-                className="block px-3 py-2 text-gray-900 hover:text-blue-600 hover:bg-gray-50 rounded-md font-bold transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                เกี่ยวกับเรา
-              </Link>
-              <Link 
-                href="/contact" 
-                className="block px-3 py-2 text-gray-900 hover:text-blue-600 hover:bg-gray-50 rounded-md font-bold transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                ติดต่อ
-              </Link>
-            </div>
+            ))}
+            <a href={`tel:${siteConfig.phone}`} className="btn-primary mt-4 mb-2 w-full">
+              <Phone className="h-4 w-4" aria-hidden />
+              โทร {siteConfig.phoneDisplay}
+            </a>
           </div>
-        )}
-      </div>
-    </nav>
+        </div>
+      )}
+    </header>
   );
 }

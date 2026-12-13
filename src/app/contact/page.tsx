@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Header from "@/components/Header";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import { ArrowUpRight, CircleCheck, Clock, Mail, MapPin, Phone, Siren } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
+import { FacebookIcon, PageHero } from "@/components/ui";
 import { buildMetadata, contactPageJsonLd } from "@/lib/seo";
-import { googleMapsUrl, siteConfig } from "@/lib/site";
+import { fullAddress, googleMapsUrl, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "ติดต่อเรา - โทร 087-361-0569",
@@ -13,129 +13,140 @@ export const metadata: Metadata = buildMetadata({
   keywords: ["ติดต่อช่างไฟฟ้า", "ช่างไฟฟ้าฉุกเฉิน 24 ชั่วโมง", "ช่างไฟฟ้า หนองจอก"],
 });
 
+const channels = [
+  {
+    icon: Phone,
+    label: "โทรศัพท์",
+    value: siteConfig.phoneDisplay,
+    note: "ตอบเร็วที่สุด",
+    href: `tel:${siteConfig.phone}`,
+    highlight: true,
+  },
+  { icon: Mail, label: "อีเมล", value: siteConfig.email, note: "ส่งแบบหรือรูปหน้างานได้", href: `mailto:${siteConfig.email}` },
+  { icon: FacebookIcon, label: "Facebook", value: "DU DEE POWER", note: "ทักแชทผ่าน Messenger", href: siteConfig.social.facebook, external: true },
+  { icon: MapPin, label: "สำนักงาน", value: "เขตหนองจอก กรุงเทพฯ", note: "ดูเส้นทางบน Google Maps", href: googleMapsUrl, external: true },
+];
+
+const prepare = [
+  "ประเภทงาน เช่น เดินสายไฟ ต่อเติมบ้าน หรือติดตั้งโซล่าเซลล์",
+  "ที่ตั้งหน้างาน (เขต / อำเภอ / จังหวัด)",
+  "รูปถ่ายหน้างาน ตู้ไฟเดิม หรือบิลค่าไฟ (งานโซล่าเซลล์)",
+  "แบบบ้านหรือแบบอาคาร (ถ้ามี)",
+  "ช่วงเวลาที่สะดวกให้ทีมงานเข้าสำรวจ",
+];
+
 export default function Contact() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 pt-16">
-      <Header />
+    <>
+      <JsonLd data={contactPageJsonLd()} />
+      <PageHero
+        eyebrow="ติดต่อเรา"
+        title="ปรึกษาทีมวิศวกรของเราได้เลย"
+        description="งานไฟฟ้า ต่อเติมบ้าน หรือโซล่าเซลล์ แจ้งรายละเอียดเบื้องต้น ทีมงานจะติดต่อกลับเพื่อนัดสำรวจหน้างานและเสนอราคา"
+        image="/electrical6.jpg"
+        crumbs={[{ name: "ติดต่อเรา", path: "/contact" }]}
+      />
 
-      {/* Contact Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <JsonLd data={contactPageJsonLd()} />
-        <Breadcrumbs items={[{ name: "ติดต่อเรา", path: "/contact" }]} />
-        <div className="text-center mb-16">
-          <div className="inline-block p-1 bg-gradient-to-r from-blue-500 via-cyan-500 to-teal-500 rounded-2xl mb-8">
-            <div className="bg-white rounded-2xl px-8 py-4">
-              <h1 className="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600">
-                ติดต่อเรา
-              </h1>
-            </div>
+      {/* Channels */}
+      <section className="section pt-12 md:pt-16">
+        <div className="container-page">
+          <div className="grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+            {channels.map((c) => (
+              <a
+                key={c.label}
+                href={c.href}
+                {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className={`group flex flex-col p-7 transition-colors duration-300 ${
+                  c.highlight ? "bg-brand-600 text-white hover:bg-brand-700" : "bg-white hover:bg-brand-50/50"
+                }`}
+              >
+                <span className="flex items-center justify-between">
+                  <span
+                    className={`grid h-12 w-12 place-items-center ${
+                      c.highlight ? "bg-white text-brand-700" : "bg-brand-50 text-brand-700"
+                    }`}
+                  >
+                    <c.icon className="h-6 w-6" />
+                  </span>
+                  <ArrowUpRight className={`h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${c.highlight ? "text-white/70" : "text-slate-400"}`} aria-hidden />
+                </span>
+                <span className={`mt-6 text-sm ${c.highlight ? "text-brand-100" : "text-slate-500"}`}>{c.label}</span>
+                <span className={`mt-1 font-display text-lg font-semibold [overflow-wrap:anywhere] ${c.highlight ? "text-white" : "text-slate-900"}`}>{c.value}</span>
+                <span className={`mt-2 text-sm ${c.highlight ? "text-brand-100" : "text-slate-500"}`}>{c.note}</span>
+              </a>
+            ))}
           </div>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            พร้อมให้บริการและคำปรึกษาด้านระบบไฟฟ้า ต่อเติมบ้าน และโซล่าเซลล์ ติดต่อเราวันนี้
-          </p>
-        </div>
 
-        <div className="max-w-4xl mx-auto">
-          {/* Contact Info */}
-          <div className="space-y-8">
-            {/* Contact Details */}
-            <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 rounded-2xl shadow-2xl p-8 border border-blue-700">
-              <h2 className="text-2xl font-bold text-white mb-6">ข้อมูลติดต่อ</h2>
-              <div className="space-y-4">
-                <div className="flex items-start">
-                  <div className="bg-blue-600 p-2 rounded-lg mr-4 shadow-md">
-                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-white font-semibold mb-1">ที่อยู่</h3>
-                    <address className="not-italic text-blue-100">
-                      <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-                        36/1 ถนน สังฆสันติสุข หมู่ที่ 5 แขวงกระทุ่มราย <br />
-                        เขตหนองจอก จังหวัดกรุงเทพมหานคร 10530
-                      </a>
-                    </address>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="bg-blue-600 p-2 rounded-lg mr-4 shadow-md">
-                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-white font-semibold mb-1">โทรศัพท์</h3>
-                    <a href={`tel:${siteConfig.phone}`} className="text-blue-100 hover:text-white transition-colors">
-                      {siteConfig.phoneDisplay}
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="bg-blue-600 p-2 rounded-lg mr-4 shadow-md">
-                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                      <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-white font-semibold mb-1">อีเมล</h3>
-                    <a href={`mailto:${siteConfig.email}`} className="text-blue-100 hover:text-white transition-colors">
-                      {siteConfig.email}
-                    </a>
-                  </div>
-                </div>
-                <div className="flex items-start">
-                  <div className="bg-blue-600 p-2 rounded-lg mr-4 shadow-md">
-                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-white font-semibold mb-1">เวลาทำการ</h3>
-                    <p className="text-blue-100">
-                      จันทร์ - ศุกร์: 08:30 - 17:30<br />
-                      เสาร์: 09:00 - 12:00<br />
-                      อาทิตย์: ปิดทำการ
-                    </p>
-                  </div>
-                </div>
+          <div className="mt-12 grid gap-8 lg:grid-cols-12">
+            {/* Info */}
+            <div className="space-y-6 lg:col-span-5">
+              <div className="border border-slate-200 p-7">
+                <h2 className="flex items-center gap-3 text-xl font-semibold">
+                  <Clock className="h-6 w-6 text-brand-600" aria-hidden /> เวลาทำการ
+                </h2>
+                <dl className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
+                  {[
+                    ["จันทร์ – ศุกร์", "08:30 – 17:30"],
+                    ["เสาร์", "09:00 – 12:00"],
+                    ["อาทิตย์", "ปิดทำการ"],
+                  ].map(([d, t]) => (
+                    <div key={d} className="flex justify-between py-3">
+                      <dt className="text-slate-600">{d}</dt>
+                      <dd className="font-semibold text-slate-900">{t}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              <div className="border-l-4 border-red-800 bg-red-600 p-7 text-white">
+                <h2 className="flex items-center gap-3 text-xl font-semibold text-white">
+                  <Siren className="h-6 w-6" aria-hidden /> ฉุกเฉินด้านไฟฟ้า 24 ชั่วโมง
+                </h2>
+                <p className="mt-3 text-red-100">ไฟดับ ไฟช็อต เบรกเกอร์ตัดบ่อย หรือเหตุฉุกเฉินด้านระบบไฟฟ้า</p>
+                <a href={`tel:${siteConfig.phone}`} className="btn mt-6 bg-white text-red-700 hover:bg-red-50">
+                  <Phone className="h-5 w-5" aria-hidden /> {siteConfig.phoneDisplay}
+                </a>
+              </div>
+
+              <div className="border border-slate-200 p-7">
+                <h2 className="text-xl font-semibold">เตรียมข้อมูลนี้ไว้ ประเมินงานได้เร็วขึ้น</h2>
+                <ul className="mt-5 space-y-3">
+                  {prepare.map((p) => (
+                    <li key={p} className="flex items-start gap-3 text-slate-600">
+                      <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden /> {p}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
-            {/* Emergency and Social */}
-            <div className="grid md:grid-cols-2 gap-6">
-              {/* Emergency Contact */}
-              <div className="bg-gradient-to-br from-red-900/90 via-red-800 to-red-700 rounded-2xl shadow-2xl p-6 border border-red-600">
-                <div className="flex items-center mb-4">
-                  <div className="bg-red-600 p-2 rounded-lg mr-3 shadow-md">
-                    <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-bold text-white">ฉุกเฉิน 24 ชั่วโมง</h3>
-                </div>
-                <p className="text-red-100 font-semibold mb-2">
-                  สำหรับกรณีฉุกเฉินด้านระบบไฟฟ้า
-                </p>
-                <a href={`tel:${siteConfig.phone}`} className="text-white font-bold text-lg hover:text-red-200 transition-colors">{siteConfig.phoneDisplay}</a>
-              </div>
-
-              {/* Social Media */}
-              <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 rounded-2xl shadow-2xl p-6 border border-blue-700">
-                <h3 className="text-xl font-bold text-white mb-4">ติดตามเรา</h3>
-                <div className="flex space-x-4">
-                  <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook DU DEE POWER" className="bg-blue-600 hover:bg-blue-700 text-white w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110 shadow-lg">
-                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                    </svg>
+            {/* Map */}
+            <div className="lg:col-span-7">
+              <div className="flex h-full flex-col border border-slate-200 p-2">
+                <iframe
+                  title="แผนที่สำนักงาน DU DEE POWER"
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`}
+                  className="h-[420px] w-full lg:h-auto lg:min-h-[480px] lg:flex-1"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <address className="flex flex-col gap-4 p-5 not-italic sm:flex-row sm:items-center sm:justify-between">
+                  <span className="flex items-start gap-3 text-slate-700">
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden />
+                    <span>
+                      <span className="block font-semibold text-slate-900">{siteConfig.legalName}</span>
+                      {fullAddress}
+                    </span>
+                  </span>
+                  <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline shrink-0">
+                    นำทาง <ArrowUpRight className="h-4 w-4" aria-hidden />
                   </a>
-                </div>
+                </address>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

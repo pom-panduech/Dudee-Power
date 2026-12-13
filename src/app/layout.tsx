@@ -1,12 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Sans_Thai } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
+import TopBar from "@/components/TopBar";
 import Footer from "@/components/Footer";
+import MobileCallBar from "@/components/MobileCallBar";
 import JsonLd from "@/components/JsonLd";
 import { localBusinessJsonLd, websiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+// ฟอนต์ไทย: IBM Plex Sans Thai — ดูเป็นงานวิศวกรรม อ่านง่าย โหลดผ่าน next/font ไม่มี layout shift
+const plex = IBM_Plex_Sans_Thai({
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-plex",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -61,7 +70,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1e3a8a",
+  themeColor: "#0d2f6b",
   width: "device-width",
   initialScale: 1,
 };
@@ -72,11 +81,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th">
-      <body className={`${inter.className} antialiased`}>
+    <html lang="th" className={plex.variable}>
+      <body>
         <JsonLd data={[localBusinessJsonLd(), websiteJsonLd()]} />
-        {children}
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg">
+          ข้ามไปยังเนื้อหา
+        </a>
+        <TopBar />
+        <Header />
+        <main id="main">{children}</main>
         <Footer />
+        <MobileCallBar />
       </body>
     </html>
   );

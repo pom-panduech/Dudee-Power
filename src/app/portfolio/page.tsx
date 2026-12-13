@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import Header from "@/components/Header";
-import Breadcrumbs from "@/components/Breadcrumbs";
+import { ArrowRight } from "lucide-react";
+import ProjectGrid from "@/components/ProjectGrid";
+import { CtaBanner, PageHero, SectionHeading } from "@/components/ui";
+import { portfolio } from "@/content/portfolio";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -13,69 +15,62 @@ export const metadata: Metadata = buildMetadata({
   keywords: ["ผลงานช่างไฟฟ้า", "ผลงานต่อเติมบ้าน", "ผลงานติดตั้งโซล่าเซลล์"],
 });
 
-const categories = [
-  {
-    href: "/portfolio/electrical",
-    image: "/electrical1.jpg",
-    title: "ระบบไฟฟ้า",
-    description: "ติดตั้งงานระบบไฟฟ้าทั่วไป บ้านเรือน อาคาร โรงงาน",
-    alt: "ผลงานติดตั้งระบบไฟฟ้าโดย DU DEE POWER",
-  },
-  {
-    href: "/portfolio/construction",
-    image: "/construction1.jpg",
-    title: "ต่อเติมบ้านและงานก่อสร้าง",
-    description: "รั้ว กำแพงกันดิน และงานต่อเติมบ้านพักอาศัย",
-    alt: "ผลงานก่อสร้างรั้วและกำแพงกันดินโดย DU DEE POWER",
-  },
-  {
-    href: "/portfolio/solar-cell",
-    image: "/solar1.jpg",
-    title: "โซล่าเซลล์ (Solar Cell)",
-    description: "ติดตั้งระบบพลังงานแสงอาทิตย์ On-Grid และ Hybrid",
-    alt: "ผลงานติดตั้งโซล่าเซลล์โดย DU DEE POWER",
-  },
-];
-
 export default function Portfolio() {
+  const total = portfolio.reduce((n, c) => n + c.projects.length, 0);
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 pt-16">
-      <Header />
+    <>
+      <PageHero
+        eyebrow={`ผลงานทั้งหมด ${total} โครงการ`}
+        title="ผลงานที่เราภูมิใจ"
+        description="ตัวอย่างงานจริงของ DU DEE POWER ทั้งงานติดตั้งระบบไฟฟ้า งานต่อเติมบ้านและก่อสร้าง และงานติดตั้งโซล่าเซลล์"
+        image="/electrical3.jpg"
+        crumbs={[{ name: "ผลงาน", path: "/portfolio" }]}
+      />
 
-      {/* Portfolio Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <Breadcrumbs items={[{ name: "ผลงานของเรา", path: "/portfolio" }]} />
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            ผลงานของเรา
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            ผลงานที่ผ่านมาของ DU DEE POWER ทั้งงานติดตั้งระบบไฟฟ้า งานต่อเติมบ้านและก่อสร้าง และงานติดตั้งโซล่าเซลล์
-          </p>
-        </div>
-
-        {/* Portfolio Categories */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {categories.map((c) => (
-            <Link key={c.href} href={c.href} className="group">
-              <div className="h-full bg-white/80 backdrop-blur-sm p-8 rounded-xl border border-gray-200 shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
-                <div className="relative h-48 mb-4">
-                  <Image
-                    src={c.image}
-                    alt={c.alt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover rounded-lg"
-                  />
+      {/* Categories */}
+      <section className="section">
+        <div className="container-page">
+          <SectionHeading eyebrow="หมวดผลงาน" title="เลือกดูผลงานตามประเภทงาน" />
+          <div className="grid gap-3 lg:grid-cols-3">
+            {portfolio.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/portfolio/${c.slug}`}
+                className="group relative isolate block aspect-[4/5] overflow-hidden sm:aspect-[16/10] lg:aspect-[4/5]"
+              >
+                <Image src={c.cover} alt={c.title} fill sizes="(min-width: 1024px) 33vw, 100vw" className="-z-10 object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/95 via-slate-950/40 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-brand-500 transition-transform duration-300 group-hover:scale-x-100" />
+                <div className="flex h-full flex-col justify-end p-8">
+                  <span className="w-fit bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white">{c.projects.length} โครงการ</span>
+                  <h2 className="mt-4 text-2xl font-semibold text-white md:text-3xl">{c.shortTitle}</h2>
+                  <p className="mt-2 text-slate-300">{c.intro}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 font-semibold text-white">
+                    ดูผลงาน <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden />
+                  </span>
                 </div>
-                <h2 className="text-xl font-semibold text-gray-900 mb-2">{c.title}</h2>
-                <p className="text-gray-600 text-sm mb-4">{c.description}</p>
-                <div className="text-blue-600 font-medium text-sm">ดูรายละเอียดเพิ่มเติม →</div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      {/* All projects */}
+      {portfolio.map((c, i) => (
+        <section key={c.slug} className={`section ${i % 2 === 0 ? "bg-slate-50" : ""}`}>
+          <div className="container-page">
+            <div className="flex flex-col justify-between gap-x-6 md:flex-row md:items-end">
+              <SectionHeading eyebrow={`${c.projects.length} โครงการ`} title={c.title} />
+              <Link href={`/portfolio/${c.slug}`} className="btn-outline mb-12 shrink-0 self-start md:self-auto">
+                ดูหมวดนี้ <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
+            <ProjectGrid projects={c.projects.slice(0, 3)} />
+          </div>
+        </section>
+      ))}
+
+      <CtaBanner />
+    </>
   );
 }
