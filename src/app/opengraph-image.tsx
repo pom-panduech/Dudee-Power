@@ -4,16 +4,16 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/site";
 
 // รูปที่แสดงเวลาแชร์ลิงก์ลง Facebook / LINE / X (1200x630)
-export const alt = "DU DEE POWER - Electrical, Home Extension & Solar Cell Contractor in Bangkok";
+export const alt = "DU DEE POWER - Engineering Design & Construction: Electrical, Mechanical, Solar PV and Civil Work";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
   const [logo, hero] = await Promise.all([
     readFile(join(process.cwd(), "public/logo.jpg")),
-    readFile(join(process.cwd(), "public/hero-bg.jpg")),
+    readFile(join(process.cwd(), "public/projects/pole-top-pqm-zero-export/01.jpg")),
   ]);
-  // ตรวจชนิดไฟล์จาก magic bytes (hero-bg.jpg จริงๆ เป็นไฟล์ PNG)
+  // ตรวจชนิดไฟล์จาก magic bytes (เผื่อไฟล์นามสกุล .jpg แต่จริงๆ เป็น PNG)
   const toDataUrl = (buf: Buffer) => {
     const isPng = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
     return `data:${isPng ? "image/png" : "image/jpeg"};base64,${buf.toString("base64")}`;
@@ -53,10 +53,10 @@ export default async function OpengraphImage() {
             <div style={{ fontSize: 84, fontWeight: 800, letterSpacing: -2 }}>DU DEE POWER</div>
           </div>
           <div style={{ fontSize: 40, fontWeight: 600, color: "#bfdbfe", marginBottom: 16 }}>
-            Electrical · Home Extension · Solar Cell
+            Electrical · Mechanical · Solar PV · Civil
           </div>
           <div style={{ fontSize: 28, color: "#e0e7ff", marginBottom: 28 }}>
-            Bangkok · Nonthaburi · Pathum Thani · Samut Prakan
+            Engineering Design &amp; Construction
           </div>
           <div style={{ display: "flex", gap: 16 }}>
             {[`Tel ${siteConfig.phoneDisplay}`].map((t) => (

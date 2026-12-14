@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { fullAddress, services, siteConfig } from "./site";
+import { serviceContent } from "@/content/services";
+import { fullAddress, siteConfig } from "./site";
 
 type PageSeo = {
   /** ชื่อหน้า (จะต่อท้ายด้วย "| DU DEE POWER" อัตโนมัติจาก title template) */
@@ -56,10 +57,12 @@ export function localBusinessJsonLd() {
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     alternateName: siteConfig.alternateName,
+    slogan: siteConfig.slogan,
+    foundingDate: siteConfig.foundingDate,
     description: siteConfig.description,
     url: siteConfig.url,
     logo: abs(siteConfig.logo),
-    image: [abs("/opengraph-image"), abs("/hero-bg.jpg"), abs(siteConfig.logo)],
+    image: [abs("/opengraph-image"), abs("/projects/pole-top-pqm-zero-export/01.jpg"), abs(siteConfig.logo)],
     telephone: siteConfig.phone,
     email: siteConfig.email,
     currenciesAccepted: "THB",
@@ -103,24 +106,25 @@ export function localBusinessJsonLd() {
     ],
     sameAs: [siteConfig.social.facebook],
     knowsAbout: [
-      "ระบบไฟฟ้าบ้านพักอาศัย",
-      "เดินสายไฟ",
-      "ตู้ควบคุมไฟฟ้า",
-      "ต่อเติมบ้าน",
-      "กำแพงกันดิน",
-      "โซลาร์เซลล์",
+      "ระบบไฟฟ้าแรงสูงและแรงต่ำ",
       "ออกแบบระบบไฟฟ้า",
+      "ตู้ MDB",
+      "ระบบกราวด์และระบบป้องกันฟ้าผ่า",
+      "โซลาร์เซลล์",
+      "EV Charger",
+      "ออกแบบและก่อสร้างอาคาร",
+      "รีโนเวทบ้าน",
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "บริการของ DU DEE POWER",
-      itemListElement: services.map((s) => ({
+      itemListElement: serviceContent.map((s) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
           name: s.name,
-          description: s.shortDescription,
-          url: abs(s.href),
+          description: s.lead,
+          url: abs(`/services/${s.slug}`),
         },
       })),
     },
@@ -195,7 +199,7 @@ export function serviceJsonLd(s: {
 export function projectListJsonLd(
   name: string,
   path: string,
-  projects: { title: string; description: string; image: string }[]
+  projects: { title: string; description: string; image: string; url: string }[]
 ) {
   return {
     "@context": "https://schema.org",
@@ -206,14 +210,42 @@ export function projectListJsonLd(
     itemListElement: projects.map((p, index) => ({
       "@type": "ListItem",
       position: index + 1,
+      url: abs(p.url),
       item: {
         "@type": "CreativeWork",
         name: p.title,
         description: p.description,
         image: abs(p.image),
+        url: abs(p.url),
         creator: { "@id": businessId },
       },
     })),
+  };
+}
+
+/** ผลงานหนึ่งโครงการ */
+export function projectJsonLd(p: {
+  title: string;
+  alternateName: string;
+  description: string;
+  path: string;
+  images: string[];
+  year: number;
+  province?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${abs(p.path)}#project`,
+    name: p.title,
+    alternateName: p.alternateName,
+    description: p.description,
+    url: abs(p.path),
+    image: p.images.map(abs),
+    dateCreated: String(p.year),
+    inLanguage: siteConfig.language,
+    creator: { "@id": businessId },
+    ...(p.province ? { locationCreated: { "@type": "Place", name: p.province } } : {}),
   };
 }
 

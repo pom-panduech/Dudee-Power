@@ -136,7 +136,7 @@ export default async function ServicePage({ params }: Props) {
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {s.gallery.map((g, i) => (
-              <figure key={`${g.src}-${i}`} className="group relative aspect-[4/5] overflow-hidden bg-slate-100">
+              <figure key={`${g.src}-${i}`} className="group relative aspect-[4/3] overflow-hidden bg-slate-100">
                 <Image
                   src={g.src}
                   alt={g.caption}
@@ -159,8 +159,8 @@ export default async function ServicePage({ params }: Props) {
       {/* Related */}
       <section className="section">
         <div className="container-page">
-          <SectionHeading eyebrow="บริการอื่น" title="บริการอื่นของ DU DEE POWER" />
-          <div className="grid gap-px border border-slate-200 bg-slate-200 md:grid-cols-3">
+          <SectionHeading eyebrow="บริการอื่น" title="กลุ่มงานอื่นของ DU DEE POWER" />
+          <div className="grid gap-px border border-slate-200 bg-slate-200 md:grid-cols-2">
             {related.map((r) => (
               <Link key={r.slug} href={`/services/${r.slug}`} className="group flex items-start gap-5 bg-white p-6 transition-colors hover:bg-brand-50/50">
                 <span className="grid h-12 w-12 shrink-0 place-items-center bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-600 group-hover:text-white">

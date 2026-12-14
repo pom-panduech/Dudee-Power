@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import ProjectGrid from "@/components/ProjectGrid";
 import { CtaBanner, PageHero, SectionHeading } from "@/components/ui";
-import { getPortfolio, portfolio } from "@/content/portfolio";
+import { getPortfolio, portfolio, projectCover, projectHref } from "@/content/portfolio";
 import { buildMetadata, projectListJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: c.seo.description,
     path: `/portfolio/${c.slug}`,
     keywords: c.seo.keywords,
-    image: { url: c.seo.image, alt: c.title },
+    image: { url: c.cover, alt: c.title },
   });
 }
 
@@ -40,9 +40,15 @@ export default async function PortfolioCategoryPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={projectListJsonLd(c.title, path, c.projects)} />
+      <JsonLd
+        data={projectListJsonLd(
+          c.title,
+          path,
+          c.projects.map((p) => ({ title: p.title, description: p.description, image: projectCover(p), url: projectHref(c.slug, p.slug) }))
+        )}
+      />
       <PageHero
-        eyebrow={`ผลงาน · ${c.projects.length} โครงการ`}
+        eyebrow={`${c.titleEn} · ${c.projects.length} โครงการ`}
         title={c.title}
         description={c.intro}
         image={c.cover}
@@ -56,7 +62,7 @@ export default async function PortfolioCategoryPage({ params }: Props) {
       <section className="section">
         <div className="container-page">
           <h2 className="sr-only">รายการ{c.title}</h2>
-          <ProjectGrid projects={c.projects} />
+          <ProjectGrid category={c.slug} projects={c.projects} />
         </div>
       </section>
 

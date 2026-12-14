@@ -7,21 +7,21 @@ import { generalProcess, serviceContent } from "@/content/services";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "บริการติดตั้งระบบไฟฟ้า ต่อเติมบ้าน และโซล่าเซลล์",
+  title: "บริการ ระบบไฟฟ้า เครื่องกล โซลาร์เซลล์ และงานโยธา",
   description:
-    "รวมบริการของ DU DEE POWER: ติดตั้งระบบไฟฟ้าบ้านและอาคาร เดินสายไฟ ติดตั้งตู้ไฟ ออกแบบเขียนแบบไฟฟ้า AutoCAD รับเหมาต่อเติมบ้าน ทำรั้ว กำแพงกันดิน และติดตั้งโซล่าเซลล์ On-Grid / Hybrid",
+    "บริการของ DU DEE POWER: งานวิศวกรรมไฟฟ้าและเครื่องกล (HV/MV/LV ตู้ MDB ระบบกราวด์ Fire Alarm) โซลาร์เซลล์และระบบไฟฟ้า EV Charger และงานออกแบบและก่อสร้างโยธา",
   path: "/services",
-  keywords: ["บริการช่างไฟฟ้า", "รับเหมาต่อเติมบ้าน", "ติดตั้งโซล่าเซลล์"],
+  keywords: ["บริการติดตั้งระบบไฟฟ้า", "ติดตั้งโซลาร์เซลล์", "รับเหมาก่อสร้าง"],
 });
 
 export default function Services() {
   return (
     <>
       <PageHero
-        eyebrow="บริการของเรา"
-        title="บริการครบวงจร ไฟฟ้า ต่อเติมบ้าน และโซล่าเซลล์"
-        description="ทีมวิศวกรและช่างผู้ชำนาญงาน ดูแลตั้งแต่ออกแบบ ติดตั้ง จนถึงส่งมอบ สำหรับบ้านพักอาศัย อาคาร และโรงงาน"
-        image="/hero-bg.jpg"
+        eyebrow="Our Services · บริการของเรา"
+        title="งานวิศวกรรมไฟฟ้า เครื่องกล และโยธา ออกแบบและติดตั้งครบวงจร"
+        description="งานวิศวกรรมไฟฟ้าและเครื่องกล โซลาร์เซลล์และ EV Charger และงานโยธา ดูแลตั้งแต่ออกแบบ ติดตั้ง จนถึงส่งมอบ สำหรับโรงงาน อาคาร และบ้านพักอาศัย"
+        image="/projects/mdb-relocation/01.jpg"
         crumbs={[{ name: "บริการ", path: "/services" }]}
       />
 

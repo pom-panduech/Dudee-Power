@@ -13,9 +13,11 @@ import {
   ShieldCheck,
   Siren,
 } from "lucide-react";
+import HeroSlider from "@/components/HeroSlider";
 import { CtaBanner, FaqSection, ProcessSection, SectionHeading } from "@/components/ui";
 import { generalFaqs, generalProcess, serviceContent } from "@/content/services";
-import { portfolio } from "@/content/portfolio";
+import { getProject, projectCover, projectHref, projectImage, provincesWithProjects, totalProjects } from "@/content/portfolio";
+import { getHeroSlides } from "@/lib/hero";
 import { fullAddress, googleMapsUrl, siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -32,13 +34,12 @@ export const metadata: Metadata = {
   },
 };
 
-const totalProjects = portfolio.reduce((n, c) => n + c.projects.length, 0);
-
+// ตัวเลขจาก Company Profile 2026 (คำนวณจากข้อมูลผลงานจริง)
 const stats = [
-  { value: "10+", unit: "ปี", label: "ประสบการณ์ทีมวิศวกรไฟฟ้า" },
+  { value: String(totalProjects), unit: "โครงการ", label: "ผลงานอ้างอิง (Project References)" },
+  { value: String(serviceContent.length), unit: "กลุ่มงาน", label: "ไฟฟ้า · เครื่องกล · โซลาร์ · โยธา" },
+  { value: String(provincesWithProjects.length), unit: "จังหวัด", label: "พื้นที่ที่มีผลงานทั่วประเทศ" },
   { value: "24", unit: "ชม.", label: "บริการฉุกเฉินด้านไฟฟ้า" },
-  { value: "4", unit: "จังหวัด", label: "กรุงเทพฯ และจังหวัดใกล้เคียง" },
-  { value: String(totalProjects), unit: "โครงการ", label: "ผลงานคัดสรรที่นำเสนอในเว็บไซต์" },
 ];
 
 const reasons = [
@@ -50,16 +51,22 @@ const reasons = [
 
 const provinces = ["กรุงเทพมหานคร", "นนทบุรี", "ปทุมธานี", "สมุทรปราการ"];
 
-// ผลงานเด่นสำหรับหน้าแรก
-const showcase = [
-  { ...portfolio[2].projects[0], href: "/portfolio/solar-cell" },
-  { ...portfolio[0].projects[6], href: "/portfolio/electrical" },
-  { ...portfolio[1].projects[0], href: "/portfolio/construction" },
-  { ...portfolio[0].projects[2], href: "/portfolio/electrical" },
-  { ...portfolio[2].projects[2], href: "/portfolio/solar-cell" },
-];
+// ผลงานเด่นสำหรับหน้าแรก (หมวด, slug ผลงาน) — ตัวแรกแสดงเป็นรูปใหญ่
+const showcase = (
+  [
+    ["electrical", "lv-system-mrt-orange-line"],
+    ["solar-cell", "solar-27kwp-mini-big-c"],
+    ["electrical", "grounding-22kv-substation"],
+    ["construction", "u-park-commercial-design"],
+    ["electrical", "ev-charging-station"],
+  ] as const
+).flatMap(([c, p]) => {
+  const found = getProject(c, p);
+  return found ? [{ ...found.project, image: projectCover(found.project), href: projectHref(c, p) }] : [];
+});
 
 export default function Home() {
+  const slides = getHeroSlides();
   return (
     <>
       {/* ───────── Hero: บล็อกน้ำเงินทึบ + ภาพงานจริง ───────── */}
@@ -67,21 +74,21 @@ export default function Home() {
         <div className="relative isolate flex items-center overflow-hidden px-5 py-16 sm:px-6 md:py-20 lg:py-24 lg:pr-16 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
           <div className="bg-hatch absolute inset-0 -z-10" />
           <div className="animate-fade-up w-full max-w-xl">
-            <span className="eyebrow text-accent-300">ผู้รับเหมางานระบบไฟฟ้า · บ้านพักอาศัย · โซล่าเซลล์</span>
+            <span className="eyebrow text-accent-300">Engineering Design &amp; Construction</span>
             <h1 className="mt-5 text-white">
               <span className="block font-display text-lg font-semibold tracking-[0.2em] text-brand-200">DU DEE POWER</span>
               {/* แต่ละวลีเป็น inline-block เพื่อไม่ให้ตัดคำไทยกลางคำ */}
               <span className="mt-3 block text-4xl leading-[1.2] font-semibold md:text-5xl lg:text-[3.4rem]">
-                <span className="inline-block">งานระบบไฟฟ้า</span> <span className="inline-block">ต่อเติมบ้าน</span>{" "}
-                <span className="inline-block">และโซล่าเซลล์</span>
+                <span className="inline-block">งานระบบไฟฟ้า</span> <span className="inline-block">เครื่องกล</span>{" "}
+                <span className="inline-block">โซลาร์เซลล์</span> <span className="inline-block">และงานโยธา</span>
               </span>
               <span className="mt-5 block border-l-4 border-accent-400 pl-4 text-2xl font-medium text-brand-100 md:text-3xl">
-                <span className="inline-block">มาตรฐานวิศวกรรม</span> <span className="inline-block">ครบจบในทีมเดียว</span>
+                <span className="inline-block">ออกแบบและติดตั้ง</span> <span className="inline-block">ครบจบในทีมเดียว</span>
               </span>
             </h1>
             <p className="mt-7 text-lg leading-relaxed text-brand-100/90">
-              ทีมวิศวกรไฟฟ้าประสบการณ์มากกว่า 10 ปี รับงานบ้านพักอาศัย อาคาร และโรงงาน ในกรุงเทพฯ นนทบุรี ปทุมธานี
-              และสมุทรปราการ งานมาตรฐาน ปลอดภัย ตรวจสอบได้
+              บริษัทออกแบบและก่อสร้างทางวิศวกรรม ให้บริการโรงงานอุตสาหกรรม โรงพยาบาล ห้างสรรพสินค้า สายการผลิต
+              และบ้านพักอาศัย มุ่งเน้นคุณภาพและราคาที่เข้าถึงได้ เพื่อความคุ้มค่าสูงสุดของลูกค้า
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact" className="btn-white px-7 py-4 text-lg">
@@ -101,19 +108,12 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="relative min-h-[320px] sm:min-h-[420px] lg:min-h-0">
-          <Image
-            src="/hero-bg.jpg"
-            alt="DU DEE POWER รับติดตั้งระบบไฟฟ้า ต่อเติมบ้าน และโซล่าเซลล์"
-            fill
-            preload
-            fetchPriority="high"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
+        <div className="relative min-h-[360px] sm:min-h-[460px] lg:min-h-0">
+          {/* รูปสไลด์: วางไฟล์รูปไว้ที่ public/hero/ (ดูวิธีใช้ใน src/lib/hero.ts) */}
+          <HeroSlider slides={slides}>
           <a
             href={`tel:${siteConfig.phone}`}
-            className="absolute bottom-0 left-0 flex items-center gap-4 bg-white py-5 pr-8 pl-5 transition-colors hover:bg-brand-50"
+            className="absolute bottom-0 left-0 z-10 flex items-center gap-4 bg-white py-4 pr-6 pl-4 transition-colors hover:bg-brand-50 sm:py-5 sm:pr-8 sm:pl-5"
           >
             <span className="grid h-12 w-12 place-items-center bg-red-600 text-white">
               <Siren className="h-6 w-6" aria-hidden />
@@ -123,6 +123,7 @@ export default function Home() {
               <span className="block font-display text-xl font-semibold text-slate-900">{siteConfig.phoneDisplay}</span>
             </span>
           </a>
+          </HeroSlider>
         </div>
       </section>
 
@@ -152,14 +153,14 @@ export default function Home() {
           <div className="flex flex-col justify-between gap-x-6 md:flex-row md:items-end">
             <SectionHeading
               eyebrow="บริการของเรา"
-              title="ครบทุกงานไฟฟ้า ต่อเติมบ้าน และพลังงานสะอาด"
-              description="ดูแลตั้งแต่ออกแบบ ติดตั้ง จนถึงส่งมอบ โดยทีมวิศวกรและช่างผู้ชำนาญงาน สำหรับบ้านพักอาศัย อาคาร และโรงงาน"
+              title="งานวิศวกรรมไฟฟ้า เครื่องกล และโยธา ครบจบในทีมเดียว"
+              description="ดูแลตั้งแต่ออกแบบ ติดตั้ง จนถึงทดสอบและส่งมอบ โดยทีมวิศวกรและช่างผู้ชำนาญงาน สำหรับโรงงาน อาคาร และบ้านพักอาศัย"
             />
             <Link href="/services" className="btn-outline mb-12 shrink-0 self-start md:self-auto">
               บริการทั้งหมด <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          <div className="grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
             {serviceContent.map((s, i) => (
               <Link key={s.slug} href={`/services/${s.slug}`} className="group relative flex flex-col bg-white">
                 <span className="absolute inset-x-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-brand-600 transition-transform duration-300 group-hover:scale-x-100" />
@@ -179,7 +180,8 @@ export default function Home() {
                     </span>
                     <span className="font-display text-sm font-semibold text-slate-400">{String(i + 1).padStart(2, "0")}</span>
                   </div>
-                  <h3 className="mt-6 text-xl font-semibold transition-colors group-hover:text-brand-700">{s.name}</h3>
+                  <p className="mt-6 text-xs font-semibold tracking-wide text-brand-600 uppercase">{s.nameEn}</p>
+                  <h3 className="mt-1 text-xl font-semibold transition-colors group-hover:text-brand-700">{s.name}</h3>
                   <ul className="mt-4 flex-1 space-y-2 text-[15px] text-slate-600">
                     {s.cardBullets.map((b) => (
                       <li key={b} className="flex items-start gap-2.5">
@@ -203,7 +205,7 @@ export default function Home() {
           <div className="relative pr-6 pb-6 sm:pr-10 sm:pb-10">
             <div aria-hidden className="absolute top-6 left-6 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] bg-brand-600 sm:top-10 sm:left-10 sm:h-[calc(100%-2.5rem)] sm:w-[calc(100%-2.5rem)]" />
             <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[5/4] lg:aspect-[4/5]">
-              <Image src="/electrical2.jpg" alt="ทีมวิศวกร DU DEE POWER ปฏิบัติงานระบบไฟฟ้า" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image src={projectImage("grounding-22kv-substation", 6)} alt="ทีมงาน DU DEE POWER ติดตั้งระบบกราวด์สถานีไฟฟ้าย่อย 22 kV" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute top-0 left-0 border-b-4 border-brand-600 bg-white p-6 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.35)]">
               <p className="font-display text-5xl font-semibold text-brand-700">10+</p>
@@ -240,7 +242,7 @@ export default function Home() {
             <SectionHeading
               eyebrow="ผลงานของเรา"
               title="ผลงานที่ผ่านมา"
-              description="ตัวอย่างงานจริงที่ทีม DU DEE POWER ส่งมอบ ตั้งแต่บ้านพักอาศัยจนถึงโครงการขนาดใหญ่"
+              description={`ตัวอย่างจาก ${totalProjects} โครงการอ้างอิง ตั้งแต่บ้านพักอาศัย ร้านค้า โรงงาน จนถึงโครงการรถไฟฟ้า`}
             />
             <Link href="/portfolio" className="btn-outline mb-12 shrink-0 self-start md:self-auto">
               ดูผลงานทั้งหมด <ArrowRight className="h-4 w-4" aria-hidden />

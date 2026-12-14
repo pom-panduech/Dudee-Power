@@ -43,7 +43,7 @@ export default function Header() {
           />
           <span className="border-l border-slate-200 pl-3 leading-tight">
             <span className="block font-display text-lg font-bold text-brand-900">DU DEE POWER</span>
-            <span className="block text-[11px] font-medium tracking-[0.14em] text-slate-500">ELECTRICAL · HOME · SOLAR</span>
+            <span className="block text-[11px] font-medium tracking-[0.14em] text-slate-500">ELECTRICAL · SOLAR · CIVIL</span>
           </span>
         </Link>
 

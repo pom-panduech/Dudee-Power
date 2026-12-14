@@ -2,7 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { FacebookIcon } from "@/components/ui";
-import { fullAddress, googleMapsUrl, portfolioCategories, services, siteConfig } from "@/lib/site";
+import { serviceContent } from "@/content/services";
+import { portfolio } from "@/content/portfolio";
+import { fullAddress, googleMapsUrl, siteConfig } from "@/lib/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -50,8 +52,8 @@ export default function Footer() {
             </span>
           </Link>
           <p className="mt-6 max-w-sm leading-relaxed">
-            {siteConfig.tagline} สำหรับบ้านพักอาศัย อาคาร และโรงงาน ในกรุงเทพฯ นนทบุรี ปทุมธานี และสมุทรปราการ
-            ดูแลโดยทีมวิศวกรไฟฟ้า
+            บริษัทออกแบบและก่อสร้างทางวิศวกรรม {siteConfig.tagline} สำหรับโรงงาน อาคาร และบ้านพักอาศัย
+            ดูแลโดยทีมวิศวกร · {siteConfig.slogan}
           </p>
           <a
             href={siteConfig.social.facebook}
@@ -64,12 +66,12 @@ export default function Footer() {
         </div>
 
         {/* Services */}
-        <nav aria-label="บริการ" className="lg:col-span-2">
+        <nav aria-label="บริการ" className="lg:col-span-3">
           <h2 className="border-b border-white/10 pb-3 font-display text-base font-semibold text-white">บริการ</h2>
           <ul className="mt-5 space-y-3">
-            {services.map((s) => (
-              <li key={s.href}>
-                <Link href={s.href} className="transition-colors hover:text-white">{s.name}</Link>
+            {serviceContent.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} className="transition-colors hover:text-white">{s.name}</Link>
               </li>
             ))}
           </ul>
@@ -79,9 +81,9 @@ export default function Footer() {
         <nav aria-label="บริษัท" className="lg:col-span-2">
           <h2 className="border-b border-white/10 pb-3 font-display text-base font-semibold text-white">ผลงานและบริษัท</h2>
           <ul className="mt-5 space-y-3">
-            {portfolioCategories.map((p) => (
-              <li key={p.href}>
-                <Link href={p.href} className="transition-colors hover:text-white">{p.name}</Link>
+            {portfolio.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/portfolio/${p.slug}`} className="transition-colors hover:text-white">{p.title}</Link>
               </li>
             ))}
             <li><Link href="/about" className="transition-colors hover:text-white">เกี่ยวกับเรา</Link></li>
@@ -90,7 +92,7 @@ export default function Footer() {
         </nav>
 
         {/* Contact (NAP) */}
-        <div className="md:col-span-2 lg:col-span-4">
+        <div className="md:col-span-2 lg:col-span-3">
           <h2 className="border-b border-white/10 pb-3 font-display text-base font-semibold text-white">สำนักงาน</h2>
           <address className="mt-5 space-y-4 not-italic">
             <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 transition-colors hover:text-white">

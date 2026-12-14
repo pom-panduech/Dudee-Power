@@ -6,6 +6,7 @@ import { serviceContent } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "ไม่พบหน้าที่คุณต้องการ",
+  description: "ไม่พบหน้าที่คุณต้องการบนเว็บไซต์ DU DEE POWER กลับไปหน้าแรกหรือดูบริการของเรา",
   robots: { index: false, follow: true },
 };
 
@@ -22,7 +23,7 @@ export default function NotFound() {
         </Link>
       </PageHero>
       <section className="section">
-        <div className="container-page grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="container-page grid gap-px border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
           {serviceContent.map((s) => (
             <Link key={s.slug} href={`/services/${s.slug}`} className="group bg-white p-7 transition-colors hover:bg-brand-50/50">
               <span className="grid h-12 w-12 place-items-center bg-brand-600 text-white">
